@@ -38,11 +38,11 @@ constexpr double kMaxPressureRatio = 3.0; // stack > pot * this -> shoving risks
 // ----------------------------------------------------------------------------
 const BotPlayer::Profile& BotPlayer::profileFor(Difficulty difficulty) {
     
-    static const Profile kBeginner{"Beginner", 0.25, false, 0.10, 0.00, 0.85, 0.35, kAnyPrice, true,  false, 0.00, 0.00, 0.0,  0.50};
-    static const Profile kEasy    {"Easy", 0.15, false, 0.15, 0.00, 0.80, 0.25, kAnyPrice, true,  false, 0.00, 0.00, 0.0,  0.75};
-    static const Profile kNormal  {"Normal", 0.08, false, 0.30, 0.00, 0.65, 0.12, 0.50, true,  false, 0.00, 0.00, 0.3, 1.00};
-    static const Profile kHard    {"Hard", 0.03, true,  0.00, 0.05, 0.60, 0.10, 0.34, false, true,  0.35, 0.00, 0.7, 1.50};
-    static const Profile kExpert  {"Expert", 0.00, true,  0.00, 0.02, 0.58, 0.14, 0.34, false, true,  0.45, 0.25, 1.0, 2.00};
+    static const Profile kBeginner{"Beginner", 0.25, false, 0.10, 0.00, 0.85, 0.35, kAnyPrice, true,  false, 0.00, 0.00, 0.0, 0.50};
+    static const Profile kEasy    {"Easy",     0.15, false, 0.15, 0.00, 0.80, 0.25, kAnyPrice, true,  false, 0.00, 0.00, 0.0, 0.75};
+    static const Profile kNormal  {"Normal",   0.08, false, 0.30, 0.00, 0.65, 0.12, 0.50,      true,  false, 0.00, 0.00, 0.3, 1.00};
+    static const Profile kHard    {"Hard",     0.03, true,  0.00, 0.05, 0.60, 0.10, 0.34,     false,   true, 0.35, 0.00, 0.7, 1.50};
+    static const Profile kExpert  {"Expert",   0.00, true,  0.00, 0.02, 0.58, 0.14, 0.34,     false,   true, 0.45, 0.25, 1.0, 2.00};
 
     switch (difficulty) {
         case Difficulty::Beginner: return kBeginner;
