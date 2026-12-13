@@ -1,9 +1,4 @@
-/*CSCE 306: OO Software Development
-*  Group 4
-*  Contributors: Michael Gergen
-*  Start Date: 10/14/2026
-*  CurDate: 10/14/2026
-*/
+
 
 #ifndef POT_H
 #define POT_H
@@ -20,11 +15,17 @@ class Pot{
     public:
     Pot();
 
-    void payout(std::vector<Player*>& winner);
+    int getPot(); //used by game to retrieve amount
+    void setPot(int amount); //used in case something goes wrong or resetting pot to 0
+
     void addToPot(int amount);
     void removeFromPot(int amount);
-    int getPot();
-    void setPot(int amount);
+    
+
+    void payout(Player* winner);
+    
+    
+    
     // int getCurrentChips();
     // int getEndingChips();
     void splitPot(std::vector<Player*>& winners);

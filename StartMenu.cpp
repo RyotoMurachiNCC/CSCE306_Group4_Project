@@ -1,9 +1,4 @@
-/*CSCE 306: OO Software Development
-*  Group 4
-*  Contributors: Michael Gergen
-*  Start Date: 10/14/2026
-*  CurDate: 10/14/2026
-*/
+
 #include "StartMenu.h"
 #include "Settings.h"
 
@@ -11,18 +6,6 @@
 #include <string>
 #include <limits>
 #include <vector>
-
-int readInt(int lo, int hi) {
-    int value;
-    while (true) {
-        if (std::cin >> value && value >= lo && value <= hi) {
-            return value;
-        }
-        std::cin.clear();   // clear the error if they typed something that isn't a number
-        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n'); // clear out all characters 
-        std::cout << "  Please enter a number from " << lo << " to " << hi << ": ";
-    }
-}
 
 //constructor
 StartMenu::StartMenu(){

@@ -1,24 +1,18 @@
-/*CSCE 306: OO Software Development
-*  Group 4
-*  Contributors: Michael Gergen
-*  Start Date: 10/14/2026
-*  CurDate: 10/14/2026
-*/
+
 
 #ifndef STARTMENU_H
 #define STARTMENU_H
 
 #include <string>
 #include <vector>
+#include <iostream>
 #include "Settings.h"
 
 class StartMenu {
     private:
     //variables
-    //int players_;
-    //int startingChips_;
     Settings settings;
-    
+                                                                                            
     public:
     //constructor
     StartMenu();
@@ -34,7 +28,11 @@ class StartMenu {
         const std::string& question,
         const std::vector<std::string>& options);   // standard pattern for handling console user interaction
     void play();
-    
+
+    //friend int readInt(int lo, int hi);
+    //startmenu includes settings so we get this function
 };
+
+
 
 #endif

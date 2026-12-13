@@ -1,29 +1,22 @@
-/*CSCE 306: OO Software Development
-*  Group 4
-*  Contributors: Michael Gergen
-*  Start Date: 10/14/2026
-*  CurDate: 10/14/2026
-*/
 
 #ifndef SETTINGS_H
 #define SETTINGS_H
 
+#include <iostream>
 #include <string>
 #include <vector>
-using namespace std;
 
 class Settings {
     private:
     int players_;
-    string playerName_;
+    std::string playerName_;
     int aiDifficulty_;
     int startingChips_;
-
     public:
 
     //getters
     int getPlayers() const;
-    string getPlayerName() const;
+    std::string getPlayerName() const;
     int getAiDifficulty() const;
     int getStartingChips() const;
 
@@ -31,17 +24,23 @@ class Settings {
     Settings(); 
     //setters
     void setPlayers(int players);
-    void setPlayerName(string name);
+    void setPlayerName(std::string name);
     void setAiDifficulty(int aiDifficulty);
     void setStartingChips(int chips);
-
-    
 
     void play(); // ran from startmenu to change pregame stats
 
     int askChoice(
         const std::string& question,
         const std::vector<std::string>& options);   // standard pattern for handling console user interaction
+    
 };
 
+//startmenu needs this, startmenu also calls settings, so it has access to this function.
+//not sure if scope is correct for the rest of the classes involved (should be private to them)
+int readInt(int lo, int hi);
+
+
 #endif
+
+//make my own file to run simulated stuff

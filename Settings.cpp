@@ -1,9 +1,4 @@
-/*CSCE 306: OO Software Development
-*  Group 4
-*  Contributors: Michael Gergen
-*  Start Date: 10/14/2026
-*  CurDate: 10/14/2026
-*/
+
 
 #include "Settings.h"
 
@@ -12,8 +7,6 @@
 #include <limits>
 #include <vector>
 
-// Reads a whole number from lo to hi. Re-asks until the input is valid.
-//borrowed code thank you professor
 int readInt(int lo, int hi) {
     int value;
     while (true) {
@@ -31,8 +24,8 @@ int readInt(int lo, int hi) {
 Settings::Settings() : 
 players_(4),
 playerName_("Player 1"),
-aiDifficulty_(3),
-startingChips_(1000)
+aiDifficulty_(2),
+startingChips_(100)
 {}
 
 int Settings::askChoice(const std::string& question, const std::vector<std::string>& options) {
@@ -111,8 +104,8 @@ void Settings::play() {
                 break;
             }
             case 4: {
-                std::cout << "How many starting chips? (One Hundred to One Million):\n";
-                setStartingChips(readInt(100, 1000000));
+                std::cout << "How many starting chips? (One Hundred to Five Thousand):\n";
+                setStartingChips(readInt(100, 5000));
                 break;
             }
             case 5: {
