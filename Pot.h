@@ -9,6 +9,8 @@
 #define POT_H
 #include <vector>
 
+class Player;
+
 class Pot{
     private:
     int amount_;
@@ -18,14 +20,14 @@ class Pot{
     public:
     Pot();
 
-    void payout(std::vector<Player> winner);
+    void payout(std::vector<Player*>& winner);
     void addToPot(int amount);
     void removeFromPot(int amount);
     int getPot();
     void setPot(int amount);
     // int getCurrentChips();
     // int getEndingChips();
-    void splitPot(std::vector<Player> winners);
+    void splitPot(std::vector<Player*>& winners);
 };
 
 #endif

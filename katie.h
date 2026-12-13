@@ -1,3 +1,4 @@
+#pragma once
 #include <iostream>
 #include <iomanip>
 #include <vector>
@@ -23,7 +24,7 @@ private:
 
 public:
     Card(Suit s, Rank r); 
-    std::string getSuit() const;
+    Suit getSuit() const;
     int getRank() const;
 };
 
@@ -36,4 +37,5 @@ public:
     Deck(); 
     int getSize() const;
     void Shuffle();
+    Card DrawCard();
 };

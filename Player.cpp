@@ -168,7 +168,7 @@ int longestRun(const bool present[kRankSlots]){
     for(int j = 0; j< kRankSlots; ++j) ranks[j] = present[j];
     ranks[1] = present[14];
 
-    int best = 0, int run = 0;
+    int best = 0, run = 0;
     for(int j=1;j<=14;++j){
         run = ranks[j]? run +1 : 0;
         best = maxInt(best, run);

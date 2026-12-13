@@ -9,7 +9,7 @@
 #pragma once
 #include <string>
 #include <vector>
-#include "Types.h"   // CHANGED: was "Card.h" - uses the same Card / Suit as Player (UML Card)
+#include "katie.h"   // CHANGED: was "Card.h" - uses the same Card / Suit as Player (UML Card)
 
 class Display {
 public:

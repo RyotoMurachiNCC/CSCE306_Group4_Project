@@ -9,6 +9,7 @@
 #pragma once
 #include <string>
 #include <vector>
+#include "katie.h"
 #include "Types.h"
 
 // Hand strength info. Categories follow CardScore (charter "Scoring Cards").

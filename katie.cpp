@@ -1,3 +1,4 @@
+#pragma once
 #include <iostream>
 #include <iomanip>
 #include <vector>
@@ -19,13 +20,14 @@ using namespace std;
 
 Card::Card(Suit s, Rank r) : suit(s), rank(r) {}
 
-std::string Card::getSuit() const {
+
+Suit Card::getSuit() const {
     switch (suit) {
-        case Suit::Clubs:    return "Clubs";
-        case Suit::Hearts:   return "Hearts";
-        case Suit::Diamonds: return "Diamonds";
-        case Suit::Spades:   return "Spades";
-        default:             return "Unknown";
+        case Suit::Clubs:    return Suit::Clubs;
+        case Suit::Hearts:   return Suit::Hearts;
+        case Suit::Diamonds: return Suit::Diamonds;
+        case Suit::Spades:   return Suit::Spades;
+        default:             return suit;
     }
 }
 
@@ -51,4 +53,13 @@ void Deck::Shuffle() {
     std::random_device rd; //mersenne twister and random device for shuffling the deck
     std::mt19937 g(rd());
     std::shuffle(cards.begin(), cards.end(), g);
+}
+
+Card Deck::DrawCard() {
+    if (!cards.empty()){
+       Card Drawn = cards.back();
+        cards.pop_back();
+        return Drawn;
+    }
+    throw std::out_of_range("Cannot draw a card from an empty deck!");
 }
