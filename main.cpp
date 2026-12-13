@@ -13,7 +13,7 @@
 #include "Display.h"
 #include "HumanPlayer.h"
 #include "StartMenu.h"
-#include "Table.h"
+#include "katie.h"
 
 int main() {
     // 1. Start menu and settings

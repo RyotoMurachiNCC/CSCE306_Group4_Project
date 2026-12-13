@@ -40,7 +40,7 @@ void Pot::removeFromPot(int amount){
 
 
 
-void Pot::payout(std::vector<Player> winners){
+void Pot::payout(std::vector<Player*>& winners){
     //splits the pot evenly among winners
     int numWinners = winners.size();
     if(numWinners > 0){
