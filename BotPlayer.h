@@ -11,7 +11,7 @@
 #include <string>
 #include "Player.h"
 
-enum class Difficulty { Beginner = 1, Easy = 2, Normal = 3, Hard = 4, Expert = 5 };
+enum class Difficulty {Beginner = 1, Easy = 2, Normal = 3, Hard = 4, Expert = 5 };
 
 class BotPlayer : public Player {
 public:

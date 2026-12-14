@@ -4,24 +4,24 @@
 *  Professor: Dr.Kim
 *  Contributors: Ryoto Murachi
 *  Start Date: 10/13/2026
-*  CurDate: 11/29/2026
+*  CurDate: 12/13/2026
 */
 #include "Player.h"
 
 namespace {
 
 int maxInt(int a, int b) { return (a > b) ? a : b; }
-int minInt(int a, int b) { return (a < b) ? a : b; }
+int minInt(int a, int b) {return (a < b) ? a : b; }
 
 int clampInt(int value, int low, int high) {
-    if (value < low) return low;
-    if (value > high) return high;
+    if(value < low) return low;
+    if(value > high) return high;
     return value;
 }
 
 double clampDouble(double value, double low, double high) {
-    if (value < low) return low;
-    if (value > high) return high;
+    if(value < low) return low;
+    if(value > high) return high;
     return value;
 }
 
@@ -32,7 +32,7 @@ Player::Player(const std::string& name)
 
 // Display name cannot be empty. Max 16 characters.
 std::string Player::cleanName(const std::string& name) {
-    if (name.empty()) return "Player";
+    if(name.empty()) return "Player";
     return name.substr(0, kMaxNameLength);
 }
 
@@ -41,13 +41,13 @@ void Player::startingBalance(int chips) {
 }
 
 int Player::bet(int amount) {
-    if (amount < 0) amount = 0;
-    if (amount > points_) amount = points_; // all-in
+    if(amount < 0) amount = 0;
+    if(amount > points_) amount = points_; // all-in
     points_ -= amount;
     return amount;
 }
 
-int Player::payAnte(int ante) { return bet(ante); }
+int Player::payAnte(int ante) {return bet(ante); }
 
 int Player::bettingRound(const StateGame& state) {
     const int cards = static_cast<int>(state.communityCards.size());
@@ -63,10 +63,10 @@ bool Player::hasRaisedThisRound(const StateGame& state) const {
 
 void Player::startNewRound() { raisedInRound_ = -1; }
 
-void Player::addPoints(int chips) { if (chips > 0) points_ += chips; }
+void Player::addPoints(int chips) {if(chips > 0) points_ += chips; }
 
 bool Player::receiveCard(const Card& card) {
-    if (static_cast<int>(hand_.size()) >= kHandSize) return false;
+    if(static_cast<int>(hand_.size()) >= kHandSize) return false;
     hand_.push_back(card);
     return true;
 }
@@ -78,9 +78,9 @@ void Player::clearHand() {
 
 bool Player::hasChips() const { return points_ > 0; }
 
-int Player::getPoints() const { return points_; }
+int Player::getPoints() const {return points_; }
 const std::string& Player::getName() const { return playerName_; }
-const std::vector<Card>& Player::getHand() const { return hand_; }
+const std::vector<Card>& Player::getHand() const {return hand_; }
 
 std::string Player::getStatus() const {
     return playerName_ + " | Chips: " + std::to_string(points_);
@@ -102,8 +102,7 @@ int Player::minRaiseTotal(const StateGame& state) const {
 int Player::maxRaiseTotal() const { return points_; }
 
 int Player::chooseRaiseAmount(const StateGame& state) {
-    const int amount = clampInt(decideRaiseAmount(state),
-                                  minRaiseTotal(state), maxRaiseTotal());
+    const int amount = clampInt(decideRaiseAmount(state), minRaiseTotal(state), maxRaiseTotal());
     raisedInRound_ = bettingRound(state);
     return amount;
 }
@@ -178,41 +177,41 @@ int longestRun(const bool present[kRankSlots]){
 
 bool isRoyal(const bool present[kRankSlots]) {
     for (int r = 10; r <= 14; ++r)
-        if (!present[r]) return false;
+        if(!present[r]) return false;
     return true;
 }
 
 // Best category for any number of cards.
 int categoryOf(const std::vector<Card>& cards) {
-    if (cards.empty()) return 0;
+    if(cards.empty()) return 0;
     const CardCounts counts = countCards(cards);
 
     bool flush = false, straightFlush = false, royal = false;
-    for (int i = 0; i< counts.suitsUsed; ++i) {
-        if (counts.suitCount[i] >=5) {
+    for(int i = 0; i< counts.suitsUsed; ++i) {
+        if(counts.suitCount[i] >=5) {
             flush = true;
             if (longestRun(counts.suitHasRank[i]) >= 5) straightFlush = true;
-            if (isRoyal(counts.suitHasRank[i])) royal = true;
+            if(isRoyal(counts.suitHasRank[i])) royal = true;
         }
     }
     const bool straight = longestRun(counts.hasRank) >= 5;
 
     int fours = 0, threes = 0, pairs = 0;
-    for (int r = 2; r<=14;++r) {
-        if (counts.rankCount[r] == 4) fours++;
-        else if (counts.rankCount[r] == 3) threes++;
+    for(int r = 2; r<=14;++r) {
+        if(counts.rankCount[r] == 4) fours++;
+        else if(counts.rankCount[r] == 3) threes++;
         else if (counts.rankCount[r] == 2) pairs++;
     }
 
     if (royal) return 9;
-    if (straightFlush) return 8;
-    if (fours > 0) return 7;
-    if (threes > 0 && (pairs > 0 || threes > 1)) return 6;
-    if (flush) return 5;
-    if (straight) return 4;
-    if (threes > 0) return 3;
-    if (pairs >= 2) return 2;
-    if (pairs == 1) return 1;
+    if(straightFlush) return 8;
+    if(fours > 0) return 7;
+    if(threes > 0 && (pairs > 0 || threes > 1)) return 6;
+    if(flush) return 5;
+    if(straight) return 4;
+    if(threes > 0) return 3;
+    if(pairs >= 2) return 2;
+    if(pairs == 1) return 1;
     return 0;
 }
 
@@ -224,11 +223,11 @@ double preflopStrength(const Card& a, const Card& b) {
     if (hi == lo) return 0.50 + (hi - 2) / 12.0 * 0.50; // 22 = 0.50 ... AA = 1.00
 
     double s = (hi - 2) / 12.0 * 0.45 + (lo - 2) / 12.0 * 0.20;
-    if (suitOf(a) == suitOf(b)) s += 0.06;  // suited
+    if(suitOf(a) == suitOf(b)) s += 0.06;  // suited
     // Ace can also be 1, so A~5 are close together (wheel A-2-3-4-5).
     const int gap = (hi == 14 && lo <= 5) ? lo - 1 : hi - lo;
-    if (gap == 1) s += 0.05; // connectors
-    else if (gap == 2) s += 0.02;
+    if(gap == 1) s += 0.05; // connectors
+    else if(gap == 2) s += 0.02;
     else if (gap >= 5) s -= 0.05; // far apart
     return clampDouble(s, 0.0, 1.0);
 }

@@ -4,7 +4,7 @@
 *  Professor: Dr.Kim
 *  Contributors: Ryoto Murachi
 *  Start Date: 12/04/2026
-*  CurDate: 12/06/2026
+*  CurDate: 12/13/2026
 */
 #include "Display.h"
 #include <iostream>
@@ -15,7 +15,7 @@ const std::string RESET = "\033[0m";
 const int TABLE_SIZE = 5;
 }
 
-// CHANGED: was Card::rankStr(). Reads getRank(); Ace works whether it is 14 or 1.
+//Ace works whether it is 14 or 1.
 std::string Display::rankText(const Card& c) {
     const int rank = static_cast<int>(c.getRank());
     switch (rank) {
@@ -23,23 +23,22 @@ std::string Display::rankText(const Card& c) {
         case 12: return "Q";
         case 13: return "K";
         case 14: return "A";
-        case 1:  return "A";
+        case 1: return "A";
         default: return std::to_string(rank);
     }
 }
 
-// CHANGED: was Card::suitStr(). Reads getSuit() and uses the suit names, not their numbers.
+// Reads getSuit() and uses the suit names, not their numbers.
 std::string Display::suitText(const Card& c) {
     switch (c.getSuit()) {
-        case Suit::Spades:   return "♠";
-        case Suit::Hearts:   return "♥";
+        case Suit::Spades: return "♠";
+        case Suit::Hearts: return "♥";
         case Suit::Diamonds: return "♦";
-        case Suit::Clubs:    return "♣";
+        case Suit::Clubs: return "♣";
     }
     return "?";
 }
 
-// CHANGED: was Card::isRed()
 bool Display::isRed(const Card& c) {
     return c.getSuit() == Suit::Hearts || c.getSuit() == Suit::Diamonds;
 }
@@ -50,13 +49,13 @@ bool Display::isRed(const Card& c) {
 // │    A│
 // └─────┘
 Display::CardArt Display::faceUp(const Card& c) const {
-    std::string r = rankText(c);   // CHANGED: was c.rankStr()
+    std::string r = rankText(c);
     std::string left = (r.size() == 1) ? r + " " : r; // "A " / "10"
     std::string right = (r.size() == 1) ? " " + r : r; // " A" / "10"
-    std::string s = suitText(c);   // CHANGED: was c.suitStr()
+    std::string s = suitText(c);
 
-    std::string on = (useColor && isRed(c)) ? RED : "";     // CHANGED: was c.isRed()
-    std::string off = (useColor && isRed(c)) ? RESET : "";  // CHANGED: was c.isRed()
+    std::string on = (useColor && isRed(c)) ? RED : "";
+    std::string off = (useColor && isRed(c)) ? RESET : "";
 
     return {
         "┌─────┐",
@@ -79,25 +78,25 @@ Display::CardArt Display::faceDown() const {
 
 void Display::printRow(const std::vector<CardArt>& cards) const {
     for (int line = 0; line < 5; ++line) {
-        for (size_t i = 0; i < cards.size(); ++i) {
-            if (i) std::cout << ' ';
+        for(size_t i = 0; i < cards.size(); ++i) {
+            if(i) std::cout << ' ';
             std::cout << cards[i][line];
         }
         std::cout << '\n';
     }
 }
 
-void Display::showHand(const std::vector<Card>& hand) const {
+void Display::showHand(const std::vector<Card>& hand, const std::string& title) const {
     std::vector<CardArt> arts;
-    for (const Card& c : hand) arts.push_back(faceUp(c));
-    std::cout << "[ Your Hand ]\n";
+    for(const Card& c : hand) arts.push_back(faceUp(c));
+    std::cout << "[ " << title << " ]\n";
     printRow(arts);
 }
 
 void Display::showTable(const std::vector<Card>& river, int revealed) const {
     std::vector<CardArt> arts;
-    for (int i = 0; i < TABLE_SIZE; ++i) {
-        if (i < revealed && i < static_cast<int>(river.size()))
+    for(int i = 0; i < TABLE_SIZE; ++i) {
+        if(i < revealed && i < static_cast<int>(river.size()))
             arts.push_back(faceUp(river[i]));
         else
             arts.push_back(faceDown());

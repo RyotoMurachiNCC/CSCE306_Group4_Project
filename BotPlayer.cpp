@@ -4,7 +4,7 @@
 *  Professor: Dr.Kim
 *  Contributors: Ryoto Murachi
 *  Start Date: 10/13/2026
-*  CurDate: 12/04/2026
+*  CurDate: 12/13/2026
 */
 #include "BotPlayer.h"
 
@@ -105,10 +105,10 @@ double BotPlayer::stackPressure(const StateGame& state, const Profile& p) const 
         const bool weCover = myChips >= opp;
         const bool tooDeep = opp > state.pot * kMaxPressureRatio;
         const bool committed = opp < state.pot * kCommittedRatio;
-        if (tooDeep) continue;
+        if(tooDeep) continue;
         // Weaker bots don't notice that committed players won't fold.
         const bool countsAsScared = weCover && (!committed || p.pressureSkill < 0.5);
-        if (countsAsScared) scared++;
+        if(countsAsScared) scared++;
     }
 
     const int opponents = static_cast<int>(state.opponentChips.size());
@@ -126,26 +126,26 @@ Action BotPlayer::chooseAction(const StateGame& state) {
     const HandInfo info = evaluateHand(state);
 
     const bool preflop = state.communityCards.empty();
-    const bool check   = canCheck(state);
-    const bool raise   = canRaise(state);
+    const bool check = canCheck(state);
+    const bool raise = canRaise(state);
     const bool hasDraw = p.countsDraws && (info.flushDraw || info.straightDraw);
-    const int  toCall  = state.amountToCall;
+    const int toCall = state.amountToCall;
 
     // Strength as this bot sees it
     double s = info.strength + (random01() * 2.0 - 1.0) * p.noise;
     if (p.countsDraws && info.flushDraw) s += kFlushDrawEq;
-    if (p.countsDraws && info.straightDraw) s += kStraightDrawEq;
+    if(p.countsDraws && info.straightDraw) s += kStraightDrawEq;
 
     // 1) Strong hand -> raise for value
     const double madeStrength = p.usePotOdds ? info.strength : s;
-    if (madeStrength >= p.raiseMin && raise) {
-        if (check && random01() < p.trapRate) return Action::Check;
+    if(madeStrength >= p.raiseMin && raise) {
+        if(check && random01() < p.trapRate) return Action::Check;
         lastRaise_ = RaiseKind::Value;
         return Action::Raise;
     }
 
     // 2) Drawing hand -> semi-bluff.
-    if (hasDraw && raise && random01() < p.semiBluffRate) return bluff(info, false);
+    if(hasDraw && raise && random01() < p.semiBluffRate) return bluff(info, false);
 
     // 3) Stack-pressure bluff: raise big with nothing to make short stacks fold.
     const double pressure = (raise && (p.bluffPreflop || !preflop))
@@ -158,7 +158,7 @@ Action BotPlayer::chooseAction(const StateGame& state) {
                       && toCall <= state.pot * p.bluffMaxCall;
 
     // 4) Nobody has bet -> check, or bluff.
-    if (check) {
+    if(check) {
         if (bluffOk && random01() < p.bluffRate) return bluff(info, false);
         return Action::Check;
     }
@@ -168,12 +168,12 @@ Action BotPlayer::chooseAction(const StateGame& state) {
     if (p.usePotOdds) {
         const double potOdds = static_cast<double>(toCall) / (state.pot + toCall);
         worthCalling = s >= potOdds + p.potOddsMargin;
-    } else {
+    } else{
         worthCalling = s >= p.callMin;
     }
-    if (worthCalling) return Action::Call;
+    if(worthCalling) return Action::Call;
     // 6) Weak hand -> bluff sometimes, otherwise fold.
-    if (bluffOk && random01() < p.bluffRate) return bluff(info, false);
+    if(bluffOk && random01() < p.bluffRate) return bluff(info, false);
     return Action::Fold;
 }
 
@@ -189,12 +189,12 @@ int BotPlayer::decideRaiseAmount(const StateGame& state) {
     const int toCall = state.amountToCall;
 
     int amount = minRaiseTotal(state);
-    switch (lastRaise_) {
+    switch(lastRaise_) {
         case RaiseKind::Pressure: {
             // Raise enough to put the biggest stack we cover all-in.
             const int myChipsAfterCall = getPoints() - toCall;
             int target = 0;
-            for (int opp : state.opponentChips)
+            for(int opp : state.opponentChips)
                 if (opp <= myChipsAfterCall) target = maxInt(target, opp);
             amount = toCall + maxInt(target, state.pot);
             break;
