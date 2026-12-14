@@ -4,7 +4,7 @@
 *  Professor: Dr.Kim
 *  Contributors: Ryoto Murachi
 *  Start Date: 10/13/2026
-*  CurDate: 12/04/2026
+*  CurDate: 12/13/2026
 */
 
 #include "HumanPlayer.h"
@@ -15,8 +15,8 @@
 HumanPlayer::HumanPlayer(const std::string& name) : Player(name) {}
 
 const char* HumanPlayer::strengthLabel(double strength) {
-    if (strength < 0.30) return "Weak";
-    if (strength < 0.60) return "Medium";
+    if(strength < 0.30) return "Weak";
+    if(strength < 0.60) return "Medium";
     return "Strong";
 }
 
@@ -31,10 +31,10 @@ Action HumanPlayer::chooseAction(const StateGame& state) {
               << " | Pot: " << state.pot
               << " | To call: " << state.amountToCall << "\n";
 
-    if (!state.opponentStatus.empty()) {
+    if(!state.opponentStatus.empty()) {
         std::cout << "Opponents:\n";
-        for (const std::string& line : state.opponentStatus) std::cout << "  " << line << "\n";
-    } else if (!state.opponentChips.empty()) {
+        for(const std::string& line : state.opponentStatus) std::cout << "  " << line << "\n";
+    } else if(!state.opponentChips.empty()) {
         std::cout << "Opponents' chips:";
         for (int chips : state.opponentChips) std::cout << ' ' << chips;
         std::cout << "\n";
@@ -42,17 +42,17 @@ Action HumanPlayer::chooseAction(const StateGame& state) {
 
     std::cout << "Your hand: " << info.name
               << " (" << strengthLabel(info.strength) << ")";
-    if (info.flushDraw) std::cout << " + flush draw";
-    if (info.straightDraw) std::cout << " + straight draw";
+    if(info.flushDraw) std::cout << " + flush draw";
+    if(info.straightDraw) std::cout << " + straight draw";
     std::cout << "\n";
 
     if (!check && info.strength < 0.30 && !info.flushDraw && !info.straightDraw)
         std::cout << "Tip: your hand is weak. Folding may be wise (or try a bluff!).\n";
-    if (hasRaisedThisRound(state))
+    if(hasRaisedThisRound(state))
         std::cout << "(You already raised this round.)\n";
 
     std::cout << "Choose: " << (check ? "(K)Check " : "(C)Call ");
-    if (raise) std::cout << "(R)Raise ";
+    if(raise) std::cout << "(R)Raise ";
     std::cout << "(F)Fold (Q)Quit > ";
 
     while (true) {
@@ -64,7 +64,7 @@ Action HumanPlayer::chooseAction(const StateGame& state) {
             case 'F': return Action::Fold;
             case 'Q': return Action::Quit;
             case 'K': if (check) return Action::Check; break;
-            case 'C': if (!check) return Action::Call;  break;
+            case 'C': if (!check) return Action::Call;break;
             case 'R': if (raise) return Action::Raise; break;
             default: break;
         }
@@ -80,7 +80,7 @@ int HumanPlayer::decideRaiseAmount(const StateGame& state) {
               << ", " << high << " = all-in) > ";
     while (true) {
         int amount;
-        if (std::cin >> amount && amount >= low && amount <= high) {
+        if(std::cin >> amount && amount >= low && amount <= high) {
             std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
             return amount;
         }

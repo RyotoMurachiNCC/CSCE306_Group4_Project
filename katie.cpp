@@ -1,4 +1,4 @@
-#pragma once
+//Katie Butterworth
 #include <iostream>
 #include <iomanip>
 #include <vector>
